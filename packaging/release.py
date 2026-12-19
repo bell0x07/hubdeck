@@ -31,6 +31,7 @@ CONTENT_TYPES = {".zip": "application/zip", ".msi": "application/x-msi"}
 def request(method: str, url: str, headers: dict, body=None, ok=(200, 201, 204)):
     data = json.dumps(body).encode() if isinstance(body, (dict, list)) else body
     req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    req.add_header("User-Agent", "hubdeck-release")   # Cloudflare refuses Python-urllib (1010)
     if isinstance(body, (dict, list)):
         req.add_header("Content-Type", "application/json")
     try:
